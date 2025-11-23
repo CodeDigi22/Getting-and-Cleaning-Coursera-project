@@ -1,0 +1,89 @@
+---
+title: "Codebook"
+author: "CodeDigi22"
+date: "2025-11-23"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+
+# Code Book – Getting and Cleaning Data Project
+
+## Overview
+This code book describes the variables, data, and transformations performed to clean the UCI Human Activity Recognition Using Smartphones Dataset.
+
+## Source Data
+Original data:
+- Collected from 30 volunteers performing 6 activities.
+- Measurements taken using the Samsung Galaxy S smartphone.
+- Full dataset available here:
+  http://archive.ics.uci.edu/ml/datasets/Human+Activity+Recognition+Using+Smartphones
+
+## Files Used
+- features.txt – list of measurement variable names
+- activity_labels.txt – mapping of activity IDs to names
+- X_train.txt, X_test.txt – feature measurements
+- y_train.txt, y_test.txt – activity IDs
+- subject_train.txt, subject_test.txt – subject IDs
+
+## Variables in Final Tidy Dataset
+
+### Identifiers
+- **subject**: ID of participant (1–30)
+- **activity**: descriptive activity label  
+  - WALKING  
+  - WALKING_UPSTAIRS  
+  - WALKING_DOWNSTAIRS  
+  - SITTING  
+  - STANDING  
+  - LAYING  
+
+### Measurement Variables
+These represent average values for each subject/activity of the selected mean and standard deviation features.
+
+Naming convention:
+- **TimeDomain_** – signals captured in time domain  
+- **FrequencyDomain_** – signals captured in frequency domain  
+- **Accelerometer** – accelerometer measurements  
+- **Gyroscope** – gyroscope measurements  
+- **Magnitude** – magnitude of the 3D signals  
+- **_Mean** – mean value  
+- **_STD** – standard deviation  
+
+Examples:
+- TimeDomain_Body_Accelerometer_Mean_X  
+- FrequencyDomain_Body_Gyroscope_STD_Z  
+- TimeDomain_Body_AccelerometerJerk_Magnitude_Mean  
+- FrequencyDomain_Body_Accelerometer_Magnitude_STD  
+
+(Your dataset will contain ~66 measurement variables.)
+
+## Transformations Performed
+
+1. **Merged training and test sets**  
+   Combined subject, activity, and feature datasets into one dataset.
+
+2. **Extracted mean and standard deviation variables**  
+   Selected only features containing “mean()” or “std()”.
+
+3. **Applied descriptive activity names**  
+   Replaced numeric activity codes with text names.
+
+4. **Cleaned variable names**  
+   - Replaced prefixes  
+     - “t” → “TimeDomain_”  
+     - “f” → “FrequencyDomain_”  
+   - Expanded abbreviations (e.g., Acc → Accelerometer)  
+   - Removed parentheses  
+   - Replaced hyphens with underscores  
+   - Corrected “BodyBody” → “Body”
+
+5. **Created final tidy dataset**  
+   Calculated the average of each measurement for each subject and activity.
+
+## Output File
+- **tidy_dataset.txt** – final tidy dataset (180 rows × 68 columns)

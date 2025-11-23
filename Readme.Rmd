@@ -1,0 +1,30 @@
+---
+title: "Readme"
+author: "CodeDigi22"
+date: "2025-11-23"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+# Getting and Cleaning Data – Course Project
+
+This repository contains the results of the course project for the Coursera "Getting and Cleaning Data" course.
+
+## Files in this Repository
+- **run_analysis.R**  
+  Script that downloads the UCI HAR dataset, merges training and test sets, extracts mean and standard deviation features, cleans variable names, applies descriptive activity labels, and creates a tidy dataset.
+
+- **tidy_dataset.txt**  
+  Independent tidy dataset created by run_analysis.R.  
+  Each row contains the average of each variable for each activity and subject.
+
+- **CodeBook.md**  
+  Describes the data, variables, and transformations applied.
+
+## How to Run the Script
+1. Place run_analysis.R in your working directory.
+2. Run the script in R:  
+   ```r
+   source("run_analysis.R")
